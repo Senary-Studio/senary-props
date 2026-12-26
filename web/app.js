@@ -32,7 +32,7 @@ function meanings(word) {
 const FALSE = new Set(['portable', 'inflatable', 'cardboard', 'moonlight']);
 const whole = (n, w) => w.includes('_') ? n.includes(w) : n.split('_').some((t) => t === w || t === w + 's' || w.length > 4 && t.endsWith(w) && !FALSE.has(t));
 const LIMITS = [.3, 1, 3, 10, Infinity];
-const sizeOf = (p) => LIMITS.findIndex((l) => p.max < l);
+const sizeOf = (p) => p.max ? LIMITS.findIndex((l) => p.max < l) : -1;
 
 function matches() {
   const words = plain(state.q).split(/[\s_,]+/).filter(Boolean).map(meanings);
@@ -43,7 +43,7 @@ function draw() {
   for (const p of found) count[p.cat] = (count[p.cat] || 0) + 1;
   list = found.filter((p) => state.cat === '' || (state.cat === 'fav' ? favs.has(p.name) : categories[p.cat][0] === state.cat));
   if (state.sort === 'big') list.sort((a, b) => b.max - a.max);
-  if (state.sort === 'small') list.sort((a, b) => a.max - b.max);
+  if (state.sort === 'small') list.sort((a, b) => (a.max || Infinity) - (b.max || Infinity) || 0);
 
   const item = (key, label, n) => { const b = el('button', { onclick: () => { state.cat = key; scrollTo(0, 0); draw(); } }, label, el('span', { textContent: nf.format(n) })); b.setAttribute('aria-pressed', state.cat === key); return b; };
   const at = $('#cats').scrollLeft;
@@ -59,7 +59,7 @@ function draw() {
 }
 function more() {
   const part = list.slice(shown, shown + 120).map((p) => {
-    const b = el('button', { className: 'prop' + (favs.has(p.name) ? ' fav' : '') }, el('img', { src: photo(p), alt: '', width: 384, height: 384, loading: 'lazy', decoding: 'async' }), el('b', { textContent: short(p.name) }), el('small', { textContent: metres(p.max) }));
+    const b = el('button', { className: 'prop' + (favs.has(p.name) ? ' fav' : '') }, el('img', { src: photo(p), alt: '', width: 384, height: 384, loading: 'lazy', decoding: 'async' }), el('b', { textContent: short(p.name) }), el('small', { textContent: p.max ? metres(p.max) : 'Taille inconnue' }));
     b.dataset.name = p.name; return b;
   });
   $('#grid').append(...part); shown += part.length;
@@ -100,8 +100,8 @@ function show(p) {
   open = p;
   $('#d-img').src = photo(p); $('#d-img').alt = short(p.name).replaceAll('_', ' ');
   $('#d-cat').textContent = categories[p.cat][1]; $('#d-name').textContent = p.name;
-  $('#d-size').replaceChildren(el('b', { textContent: p.size.map(metres).join(' × ') }), 'Largeur, profondeur, hauteur, à côté d’une personne de 1,80 m');
-  scale(p); code(); favButton();
+  $('#d-size').replaceChildren(...(p.max ? [el('b', { textContent: p.size.map(metres).join(' × ') }), 'Largeur, profondeur, hauteur, à côté d’une personne de 1,80 m'] : [el('b', { textContent: 'Taille inconnue' }), 'Celle que le jeu annonce est fausse']));
+  $('#d-scale').style.display = p.max ? '' : 'none'; if (p.max) scale(p); code(); favButton();
   const same = all.filter((o) => o.family === p.family), i = same.indexOf(p), from = Math.max(0, Math.min(i - 9, same.length - 20));
   $('#family').hidden = same.length < 2;
   $('#d-family').replaceChildren(...same.slice(from, from + 20).map((o) => {

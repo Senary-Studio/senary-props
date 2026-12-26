@@ -19,5 +19,5 @@ with open(data / 'props.csv', 'w', encoding='utf-8', newline='') as f:
     w = csv.writer(f, lineterminator='\n'); w.writerow(['nom', 'etat', 'categorie', 'largeur_m', 'profondeur_m', 'hauteur_m', 'image'])
     for n in sorted(state):
         p = shown.get(n)
-        w.writerow([n, 'photo', label[p[1]], *p[2], f'web/img/{n}.webp'] if p else [n, 'refuse' if n in gone else 'invisible', '', '', '', '', ''])
+        w.writerow([n, 'photo', label[p[1]], *(p[2] if any(p[2]) else ['', '', '']), f'web/img/{n}.webp'] if p else [n, 'refuse' if n in gone else 'invisible', '', '', '', '', ''])
 print(len(shown), 'avec photo,', len(refused), 'refusés,', len(unseen), 'invisibles, total', len(state))

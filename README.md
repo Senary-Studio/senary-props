@@ -32,7 +32,7 @@ Puis ouvrir http://localhost:8144.
 ## Ce que nous avons remarqué dans ZexM
 
 - **Un nom refusé peut passer plus tard.** 5 888 noms étaient refusés à la première série. Relancés, 486 sont passés, puis encore 56. Parmi ces 56, 27 sont des objets d'aéroport. Le lieu, ou ce que le jeu a déjà chargé, semble donc compter ; nous ne l'avons pas prouvé.
-- **`GetModelDimensions` donne parfois une taille bien trop grande.** Exemple : 10,86 × 4,50 × 0,47 m pour `prop_am_light_fan_02b`, minuscule à l'image. Les tailles de `props.csv` sont celles annoncées par le jeu, sans correction.
+- **`GetModelDimensions` donne parfois une taille bien trop grande.** Exemple : 10,86 × 4,50 × 0,47 m pour `prop_am_light_fan_02b`, minuscule à l'image. Dans `props.csv`, la taille est laissée vide quand nous avons vu qu'elle était fausse ; les autres sont celles annoncées par le jeu.
 - **`GetModelDimensions` peut changer** entre le premier affichage d'un objet dans une session et les suivants.
 
 ## Droits

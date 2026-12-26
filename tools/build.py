@@ -52,6 +52,9 @@ empty = set(json.loads((tri / 'tri.json').read_text(encoding='utf-8'))['vide'])
 empty |= {'veg_grass_graze_01', 'veg_grass_graze_dry_01'}   # vus à l'œil : que du ciel
 names = sorted(n for n, r in results.items() if r.get('state') == 'ok' and n not in empty and (src / f'{n}.webp').exists())
 
+def size(r):   # real : taille vue / taille annoncée par le jeu, mesurée par /photoprops cadrage
+    return [0, 0, 0] if r.get('real', 1) < .5 else r.get('size') or [0, 0, 0]
+
 def photo(n):
     a, b = src / f'{n}.webp', web / 'img' / f'{n}.webp'
     if b.exists() and b.stat().st_mtime >= a.stat().st_mtime: return None
@@ -67,9 +70,9 @@ for f in (web / 'img').glob('*.webp'):
 rows, count = [], Counter()
 for n in names:
     c = category(n); count[c] += 1
-    rows.append([n, c, results[n].get('size') or [0, 0, 0], int((web / 'img' / f'{n}.webp').stat().st_mtime) % 10**7])
+    rows.append([n, c, size(results[n]), int((web / 'img' / f'{n}.webp').stat().st_mtime) % 10**7])
 (web / 'props.json').write_text(json.dumps({'categories': [[k, l] for k, l, _ in CATEGORIES], 'props': rows}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-size = sum(f.stat().st_size for f in (web / 'img').glob('*.webp'))
-print(f'{len(rows)} props, {size / 1e6:.0f} Mo de photos, liste de {(web / "props.json").stat().st_size / 1e3:.0f} Ko')
+total = sum(f.stat().st_size for f in (web / 'img').glob('*.webp'))
+print(f'{len(rows)} props, {total / 1e6:.0f} Mo de photos, liste de {(web / "props.json").stat().st_size / 1e3:.0f} Ko')
 for i, k in count.most_common(): print(f'{k:5} {CATEGORIES[i][1]}')
 for e in errors: print('illisible :', e)
