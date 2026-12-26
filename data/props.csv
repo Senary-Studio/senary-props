@@ -1125,7 +1125,7 @@ prop_am_book_criminal_id17_01b,refuse,,,,,
 prop_am_book_criminal_id17_01c,refuse,,,,,
 prop_am_book_design_01a,photo,"Cartes, papiers et livres",0.26,0.32,0.044,web/img/prop_am_book_design_01a.webp
 prop_am_book_design_01b,photo,"Cartes, papiers et livres",0.227,0.32,0.032,web/img/prop_am_book_design_01b.webp
-prop_am_book_diving_row_01a,photo,"Cartes, papiers et livres",0.385,0.18,0.225,web/img/prop_am_book_diving_row_01a.webp
+prop_am_book_diving_row_01a,photo,"Cartes, papiers et livres",0.385,0.181,0.225,web/img/prop_am_book_diving_row_01a.webp
 prop_am_book_diving_row_01b,refuse,,,,,
 prop_am_book_fashion_01a,photo,"Cartes, papiers et livres",0.231,0.306,0.034,web/img/prop_am_book_fashion_01a.webp
 prop_am_book_fashion_01b,photo,"Cartes, papiers et livres",0.26,0.319,0.036,web/img/prop_am_book_fashion_01b.webp
@@ -3593,7 +3593,7 @@ prop_am_cup_polystyrene_stack_01a,photo,Nourriture et boissons,0.088,0.088,0.239
 prop_am_cup_slush_01a,photo,Nourriture et boissons,0.1,0.1,0.141,web/img/prop_am_cup_slush_01a.webp
 prop_am_cup_slush_01c,photo,Nourriture et boissons,0.098,0.098,0.223,web/img/prop_am_cup_slush_01c.webp
 prop_am_cup_slush_stack_01a,photo,Nourriture et boissons,0.098,0.098,0.291,web/img/prop_am_cup_slush_stack_01a.webp
-prop_am_cup_stand_01a,photo,Nourriture et boissons,0.221,0.222,0.455,web/img/prop_am_cup_stand_01a.webp
+prop_am_cup_stand_01a,photo,Nourriture et boissons,0.216,0.216,0.452,web/img/prop_am_cup_stand_01a.webp
 prop_am_cup_travel_01a,photo,Nourriture et boissons,0.12,0.112,0.225,web/img/prop_am_cup_travel_01a.webp
 prop_am_cup_travel_02a,refuse,,,,,
 prop_am_cup_travel_dodorising_01a,refuse,,,,,
@@ -3620,7 +3620,7 @@ prop_am_curtain_nb24_gym_01a,photo,Portes et fenêtres,1.433,0.21,2.574,web/img/
 prop_am_cushion_01a,photo,Meubles,0.542,0.539,0.176,web/img/prop_am_cushion_01a.webp
 prop_am_cushion_01b,photo,Meubles,0.542,0.54,0.177,web/img/prop_am_cushion_01b.webp
 prop_am_cushion_02a,photo,Meubles,0.396,0.394,0.157,web/img/prop_am_cushion_02a.webp
-prop_am_cushion_02b,photo,Meubles,0.401,0.399,0.13,web/img/prop_am_cushion_02b.webp
+prop_am_cushion_02b,photo,Meubles,0.401,0.399,0.139,web/img/prop_am_cushion_02b.webp
 prop_am_cushion_02c,photo,Meubles,0.409,0.407,0.135,web/img/prop_am_cushion_02c.webp
 prop_am_cushion_02d,photo,Meubles,0.405,0.403,0.131,web/img/prop_am_cushion_02d.webp
 prop_am_cushion_03a,photo,Meubles,0.527,0.331,0.137,web/img/prop_am_cushion_03a.webp
@@ -4964,7 +4964,7 @@ prop_am_exitlight_02a,refuse,,,,,
 prop_am_exitlight_04a,photo,Éclairage,0.623,0.131,0.246,web/img/prop_am_exitlight_04a.webp
 prop_am_extinguisher_01a,photo,Électricité et électronique,0.241,0.212,0.596,web/img/prop_am_extinguisher_01a.webp
 prop_am_extinguisher_01b,photo,Électricité et électronique,0.241,0.212,0.595,web/img/prop_am_extinguisher_01b.webp
-prop_am_extinguisher_02a,photo,Électricité et électronique,0.274,0.319,0.6,web/img/prop_am_extinguisher_02a.webp
+prop_am_extinguisher_02a,photo,Électricité et électronique,0.191,0.303,0.596,web/img/prop_am_extinguisher_02a.webp
 prop_am_extinguisher_02b,photo,Électricité et électronique,0.191,0.303,0.595,web/img/prop_am_extinguisher_02b.webp
 prop_am_extinguisher_03a,photo,Électricité et électronique,0.756,0.46,1.097,web/img/prop_am_extinguisher_03a.webp
 prop_am_extinguisher_04a,refuse,,,,,
@@ -4992,7 +4992,7 @@ prop_am_fan_ceiling_04a,photo,Électricité et électronique,1.953,1.866,0.827,w
 prop_am_fan_ceiling_08a,refuse,,,,,
 prop_am_fan_ceiling_08c,refuse,,,,,
 prop_am_fan_ceiling_11a,photo,Électricité et électronique,1.191,1.137,0.912,web/img/prop_am_fan_ceiling_11a.webp
-prop_am_fan_desk_02a,photo,Électricité et électronique,0.378,0.252,0.492,web/img/prop_am_fan_desk_02a.webp
+prop_am_fan_desk_02a,photo,Électricité et électronique,0.384,0.283,0.495,web/img/prop_am_fan_desk_02a.webp
 prop_am_fan_floor_01a,photo,Électricité et électronique,0.715,0.44,0.775,web/img/prop_am_fan_floor_01a.webp
 prop_am_fan_misting_01a,photo,Électricité et électronique,0.656,0.672,1.948,web/img/prop_am_fan_misting_01a.webp
 prop_am_fan_stand_01a,photo,Électricité et électronique,0.703,0.63,1.497,web/img/prop_am_fan_stand_01a.webp
@@ -7108,7 +7108,7 @@ prop_am_kitchen_roll_01a,photo,Maison et décoration,0.266,0.267,0.372,web/img/p
 prop_am_kitchen_roll_01b,photo,Maison et décoration,0.156,0.137,0.254,web/img/prop_am_kitchen_roll_01b.webp
 prop_am_kitchen_roll_02a,photo,Maison et décoration,0.111,0.111,0.278,web/img/prop_am_kitchen_roll_02a.webp
 prop_am_kitchroll_m_stack_01a,refuse,,,,,
-prop_am_kitchroll_multi_01a,photo,Nourriture et boissons,0.534,0.357,0.311,web/img/prop_am_kitchroll_multi_01a.webp
+prop_am_kitchroll_multi_01a,photo,Nourriture et boissons,0.536,0.36,0.313,web/img/prop_am_kitchroll_multi_01a.webp
 prop_am_kitchroll_multi_01b,refuse,,,,,
 prop_am_knife_block_01a,photo,Maison et décoration,0.13,0.346,0.354,web/img/prop_am_knife_block_01a.webp
 prop_am_knife_block_02a,refuse,,,,,
@@ -8691,8 +8691,8 @@ prop_am_orn_modern_04a,photo,Maison et décoration,0.449,0.206,0.211,web/img/pro
 prop_am_orn_modern_04b,refuse,,,,,
 prop_am_orn_modern_05a,refuse,,,,,
 prop_am_orn_obelisk_01a,photo,Maison et décoration,0.096,0.096,0.451,web/img/prop_am_orn_obelisk_01a.webp
-prop_am_orn_plate_01a,photo,Maison et décoration,0.308,0.116,0.33,web/img/prop_am_orn_plate_01a.webp
-prop_am_orn_plate_01b,photo,Maison et décoration,0.413,0.116,0.333,web/img/prop_am_orn_plate_01b.webp
+prop_am_orn_plate_01a,photo,Maison et décoration,0.3,0.101,0.325,web/img/prop_am_orn_plate_01a.webp
+prop_am_orn_plate_01b,photo,Maison et décoration,0.41,0.101,0.333,web/img/prop_am_orn_plate_01b.webp
 prop_am_orn_plates_sb01_01a,refuse,,,,,
 prop_am_orn_plates_sb01_01b,refuse,,,,,
 prop_am_orn_pyramid_01a,refuse,,,,,
@@ -8831,7 +8831,7 @@ prop_am_palm_frond_01a,refuse,,,,,
 prop_am_pan_01a,photo,Maison et décoration,0.509,0.314,0.104,web/img/prop_am_pan_01a.webp
 prop_am_pan_02a,refuse,,,,,
 prop_am_pan_03a,photo,Maison et décoration,0.426,0.268,0.05,web/img/prop_am_pan_03a.webp
-prop_am_pan_04a,photo,Maison et décoration,0.606,0.366,0.106,web/img/prop_am_pan_04a.webp
+prop_am_pan_04a,photo,Maison et décoration,0.584,0.329,0.101,web/img/prop_am_pan_04a.webp
 prop_am_pan_05a,photo,Maison et décoration,0.397,0.327,0.093,web/img/prop_am_pan_05a.webp
 prop_am_pan_06a,refuse,,,,,
 prop_am_paper_bag_01a,photo,"Cartes, papiers et livres",0.367,0.183,0.378,web/img/prop_am_paper_bag_01a.webp
@@ -9102,7 +9102,7 @@ prop_am_ped_shoe_02a,photo,Vêtements et bijoux,0.277,0.331,0.113,web/img/prop_a
 prop_am_ped_shoe_prison_01a,photo,Vêtements et bijoux,0.267,0.312,0.108,web/img/prop_am_ped_shoe_prison_01a.webp
 prop_am_ped_sign_arrow_01a,photo,Panneaux et signalisation,1.339,0.02,0.44,web/img/prop_am_ped_sign_arrow_01a.webp
 prop_am_ped_sign_sale_01a,photo,Panneaux et signalisation,1.09,0.02,0.44,web/img/prop_am_ped_sign_sale_01a.webp
-prop_am_ped_spray_01a,photo,Autres,0.082,0.082,0.188,web/img/prop_am_ped_spray_01a.webp
+prop_am_ped_spray_01a,photo,Autres,0.054,0.054,0.187,web/img/prop_am_ped_spray_01a.webp
 prop_am_ped_sshades_donnie_01a,photo,Autres,0.159,0.152,0.046,web/img/prop_am_ped_sshades_donnie_01a.webp
 prop_am_ped_sunglasses_02a,photo,Vêtements et bijoux,0.164,0.156,0.052,web/img/prop_am_ped_sunglasses_02a.webp
 prop_am_ped_sushi_01a,photo,Nourriture et boissons,0.144,0.098,0.018,web/img/prop_am_ped_sushi_01a.webp
@@ -9212,7 +9212,7 @@ prop_am_plastic_pipes_stack_02a,photo,Outils et chantier,0.808,7.998,0.808,web/i
 prop_am_plastic_pipes_stack_02b,photo,Outils et chantier,2.465,8.291,2.214,web/img/prop_am_plastic_pipes_stack_02b.webp
 prop_am_plastic_tub_01a,photo,Autres,0.401,0.322,0.145,web/img/prop_am_plastic_tub_01a.webp
 prop_am_plastic_tub_01b,photo,Autres,0.291,0.262,0.119,web/img/prop_am_plastic_tub_01b.webp
-prop_am_plastic_tub_01c,photo,Autres,0.269,0.212,0.095,web/img/prop_am_plastic_tub_01c.webp
+prop_am_plastic_tub_01c,photo,Autres,0.27,0.214,0.095,web/img/prop_am_plastic_tub_01c.webp
 prop_am_plastic_tub_row_1_2m_a,refuse,,,,,
 prop_am_plastic_tub_row_2_2m_a,refuse,,,,,
 prop_am_plastic_tub_stack_01a,photo,Autres,0.365,0.286,0.342,web/img/prop_am_plastic_tub_stack_01a.webp
@@ -9655,14 +9655,14 @@ prop_am_read_comic_02a,photo,"Cartes, papiers et livres",0.177,0.266,0.005,web/i
 prop_am_read_comic_06a,photo,"Cartes, papiers et livres",0.177,0.266,0.005,web/img/prop_am_read_comic_06a.webp
 prop_am_read_comic_07a,photo,"Cartes, papiers et livres",0.177,0.266,0.005,web/img/prop_am_read_comic_07a.webp
 prop_am_read_leaflet_golf_kg_01a,refuse,,,,,
-prop_am_read_magazine_bodycopy_01a,photo,"Cartes, papiers et livres",0.23,0.3,0.019,web/img/prop_am_read_magazine_bodycopy_01a.webp
+prop_am_read_magazine_bodycopy_01a,photo,"Cartes, papiers et livres",0.23,0.299,0.005,web/img/prop_am_read_magazine_bodycopy_01a.webp
 prop_am_read_magazine_bombazo_01a,photo,"Cartes, papiers et livres",0.23,0.3,0.005,web/img/prop_am_read_magazine_bombazo_01a.webp
 prop_am_read_magazine_conspiracy_01a,photo,"Cartes, papiers et livres",0.23,0.299,0.005,web/img/prop_am_read_magazine_conspiracy_01a.webp
 prop_am_read_magazine_cubby_hole_01a,photo,"Cartes, papiers et livres",0.23,0.299,0.005,web/img/prop_am_read_magazine_cubby_hole_01a.webp
 prop_am_read_magazine_driveshaft_01a,photo,"Cartes, papiers et livres",0.23,0.3,0.005,web/img/prop_am_read_magazine_driveshaft_01a.webp
 prop_am_read_magazine_endowed_01a,photo,"Cartes, papiers et livres",0.23,0.3,0.005,web/img/prop_am_read_magazine_endowed_01a.webp
 prop_am_read_magazine_faile_01a,photo,"Cartes, papiers et livres",0.23,0.3,0.005,web/img/prop_am_read_magazine_faile_01a.webp
-prop_am_read_magazine_fishing_01a,photo,"Cartes, papiers et livres",0.23,0.3,0.019,web/img/prop_am_read_magazine_fishing_01a.webp
+prop_am_read_magazine_fishing_01a,photo,"Cartes, papiers et livres",0.23,0.299,0.005,web/img/prop_am_read_magazine_fishing_01a.webp
 prop_am_read_magazine_gun_01a,photo,"Cartes, papiers et livres",0.23,0.299,0.005,web/img/prop_am_read_magazine_gun_01a.webp
 prop_am_read_magazine_high_rollerz_01a,photo,"Cartes, papiers et livres",0.23,0.299,0.005,web/img/prop_am_read_magazine_high_rollerz_01a.webp
 prop_am_read_magazine_prepper_01a,photo,"Cartes, papiers et livres",0.23,0.3,0.005,web/img/prop_am_read_magazine_prepper_01a.webp
@@ -10292,7 +10292,7 @@ prop_am_sea_carrier_ec_trash_island_01a,refuse,,,,,
 prop_am_sea_carrier_ec_trash_island_01b,refuse,,,,,
 prop_am_sea_carrier_ec_trash_island_01c,refuse,,,,,
 prop_am_sea_carrier_ec_trash_island_01d,refuse,,,,,
-prop_am_seasoning_grinder_01a,photo,Nourriture et boissons,0.089,0.089,0.18,web/img/prop_am_seasoning_grinder_01a.webp
+prop_am_seasoning_grinder_01a,photo,Nourriture et boissons,0.063,0.063,0.177,web/img/prop_am_seasoning_grinder_01a.webp
 prop_am_seasoning_grinder_01b,photo,Nourriture et boissons,0.063,0.063,0.177,web/img/prop_am_seasoning_grinder_01b.webp
 prop_am_seasoning_shaker_01a,photo,Nourriture et boissons,0.041,0.041,0.111,web/img/prop_am_seasoning_shaker_01a.webp
 prop_am_seasoning_shaker_02a,photo,Nourriture et boissons,0.047,0.047,0.125,web/img/prop_am_seasoning_shaker_02a.webp
@@ -11589,7 +11589,7 @@ prop_am_speaker_ceiling_01a,photo,Électricité et électronique,0.525,0.344,0.3
 prop_am_speaker_dock_01a,photo,Électricité et électronique,0.406,0.111,0.153,web/img/prop_am_speaker_dock_01a.webp
 prop_am_speaker_megaphone_01a,photo,Électricité et électronique,0.543,0.501,0.722,web/img/prop_am_speaker_megaphone_01a.webp
 prop_am_speaker_portable_01a,photo,Électricité et électronique,0.138,0.346,0.135,web/img/prop_am_speaker_portable_01a.webp
-prop_am_speaker_portable_01b,photo,Électricité et électronique,0.489,0.178,0.236,web/img/prop_am_speaker_portable_01b.webp
+prop_am_speaker_portable_01b,photo,Électricité et électronique,0.491,0.243,0.269,web/img/prop_am_speaker_portable_01b.webp
 prop_am_speaker_portable_02a,photo,Électricité et électronique,0.114,0.064,0.114,web/img/prop_am_speaker_portable_02a.webp
 prop_am_speaker_premier_01a,photo,Électricité et électronique,0.206,0.195,0.158,web/img/prop_am_speaker_premier_01a.webp
 prop_am_speaker_sahara_01a,photo,Électricité et électronique,0.184,0.184,0.145,web/img/prop_am_speaker_sahara_01a.webp
@@ -11620,7 +11620,7 @@ prop_am_sport_elegy_shell_01b,refuse,,,,,
 prop_am_spray_invade_01a,refuse,,,,,
 prop_am_spray_medical_01a,photo,Autres,0.034,0.034,0.114,web/img/prop_am_spray_medical_01a.webp
 prop_am_spray_sanitizer_impure_01a,photo,Autres,0.078,0.042,0.194,web/img/prop_am_spray_sanitizer_impure_01a.webp
-prop_am_spray_squrt_01a,photo,Autres,0.081,0.081,0.232,web/img/prop_am_spray_squrt_01a.webp
+prop_am_spray_squrt_01a,photo,Autres,0.057,0.057,0.232,web/img/prop_am_spray_squrt_01a.webp
 prop_am_spray_suncream_lefoutre_01a,photo,Plage et mer,0.039,0.039,0.14,web/img/prop_am_spray_suncream_lefoutre_01a.webp
 prop_am_sprayer_pressure_01a,photo,Autres,0.359,0.338,0.669,web/img/prop_am_sprayer_pressure_01a.webp
 prop_am_sprayer_pressure_01a_anim,photo,Autres,2.749,0.257,0.537,web/img/prop_am_sprayer_pressure_01a_anim.webp
@@ -12034,7 +12034,7 @@ prop_am_table_side_small_07a,photo,Meubles,,,,web/img/prop_am_table_side_small_0
 prop_am_table_side_small_08a,photo,Meubles,0.82,0.82,0.45,web/img/prop_am_table_side_small_08a.webp
 prop_am_table_side_small_09a,photo,Meubles,0.583,0.518,0.549,web/img/prop_am_table_side_small_09a.webp
 prop_am_table_side_small_10a,photo,Meubles,0.389,0.389,0.45,web/img/prop_am_table_side_small_10a.webp
-prop_am_table_side_small_10b,photo,Meubles,0.422,0.422,0.453,web/img/prop_am_table_side_small_10b.webp
+prop_am_table_side_small_10b,photo,Meubles,0.389,0.389,0.45,web/img/prop_am_table_side_small_10b.webp
 prop_am_table_side_small_11a,photo,Meubles,0.45,0.449,0.75,web/img/prop_am_table_side_small_11a.webp
 prop_am_table_side_small_12a,photo,Meubles,0.628,0.628,0.4,web/img/prop_am_table_side_small_12a.webp
 prop_am_table_side_small_13a,photo,Meubles,0.439,0.439,0.299,web/img/prop_am_table_side_small_13a.webp
@@ -12307,7 +12307,7 @@ prop_am_tool_cableroll_01b,photo,Outils et chantier,0.501,0.501,0.131,web/img/pr
 prop_am_tool_chainsaw_wrench_01a,photo,Outils et chantier,0.143,0.111,0.035,web/img/prop_am_tool_chainsaw_wrench_01a.webp
 prop_am_tool_circularsaw_01a,photo,Outils et chantier,0.462,0.21,0.399,web/img/prop_am_tool_circularsaw_01a.webp
 prop_am_tool_clamp_01a,photo,Outils et chantier,0.221,0.446,0.043,web/img/prop_am_tool_clamp_01a.webp
-prop_am_tool_clamp_01b,photo,Outils et chantier,0.142,0.279,0.033,web/img/prop_am_tool_clamp_01b.webp
+prop_am_tool_clamp_01b,photo,Outils et chantier,0.133,0.268,0.026,web/img/prop_am_tool_clamp_01b.webp
 prop_am_tool_compactor_01a,photo,Outils et chantier,0.253,0.253,1.143,web/img/prop_am_tool_compactor_01a.webp
 prop_am_tool_crowbar_01a,photo,Outils et chantier,0.18,0.04,0.706,web/img/prop_am_tool_crowbar_01a.webp
 prop_am_tool_cutoff_01a,photo,Outils et chantier,0.071,0.18,0.074,web/img/prop_am_tool_cutoff_01a.webp
@@ -12347,15 +12347,15 @@ prop_am_tool_impactbox_01a,photo,Outils et chantier,0.48,0.103,0.36,web/img/prop
 prop_am_tool_impactbox_02a,photo,Outils et chantier,0.381,0.087,0.342,web/img/prop_am_tool_impactbox_02a.webp
 prop_am_tool_impactbox_03a,photo,Outils et chantier,0.501,0.173,0.412,web/img/prop_am_tool_impactbox_03a.webp
 prop_am_tool_jackhammer_01a,photo,Outils et chantier,0.571,0.187,1.098,web/img/prop_am_tool_jackhammer_01a.webp
-prop_am_tool_jigsaw_01a,photo,Outils et chantier,0.337,0.092,0.269,web/img/prop_am_tool_jigsaw_01a.webp
+prop_am_tool_jigsaw_01a,photo,Outils et chantier,0.331,0.092,0.258,web/img/prop_am_tool_jigsaw_01a.webp
 prop_am_tool_lock_gun_01a,photo,Outils et chantier,0.161,0.024,0.127,web/img/prop_am_tool_lock_gun_01a.webp
 prop_am_tool_magnet_01a,photo,Outils et chantier,0.639,0.038,0.277,web/img/prop_am_tool_magnet_01a.webp
 prop_am_tool_magnet_01b,photo,Outils et chantier,0.639,0.072,0.526,web/img/prop_am_tool_magnet_01b.webp
 prop_am_tool_mallet_01a,photo,Outils et chantier,0.089,0.06,0.334,web/img/prop_am_tool_mallet_01a.webp
 prop_am_tool_mitresaw_01a,photo,Outils et chantier,0.799,0.614,0.598,web/img/prop_am_tool_mitresaw_01a.webp
 prop_am_tool_mitresaw_01b,photo,Outils et chantier,1.735,0.83,1.451,web/img/prop_am_tool_mitresaw_01b.webp
-prop_am_tool_nail_01a,photo,Outils et chantier,0.009,0.009,0.063,web/img/prop_am_tool_nail_01a.webp
-prop_am_tool_nailgun_01a,photo,Outils et chantier,0.298,0.091,0.415,web/img/prop_am_tool_nailgun_01a.webp
+prop_am_tool_nail_01a,photo,Outils et chantier,0.007,0.007,0.063,web/img/prop_am_tool_nail_01a.webp
+prop_am_tool_nailgun_01a,photo,Outils et chantier,0.294,0.089,0.413,web/img/prop_am_tool_nailgun_01a.webp
 prop_am_tool_paintbrush_01a,photo,Outils et chantier,0.059,0.218,0.029,web/img/prop_am_tool_paintbrush_01a.webp
 prop_am_tool_paintbrush_01b,photo,Outils et chantier,0.041,0.208,0.019,web/img/prop_am_tool_paintbrush_01b.webp
 prop_am_tool_paintroller_01a,photo,Outils et chantier,0.388,0.282,0.076,web/img/prop_am_tool_paintroller_01a.webp
@@ -12468,7 +12468,7 @@ prop_am_towel_pile_1h_01a,photo,Vêtements et bijoux,0.473,0.333,0.062,web/img/p
 prop_am_towel_pile_1h_01b,refuse,,,,,
 prop_am_towel_pile_2h_01a,photo,Vêtements et bijoux,0.48,0.354,0.118,web/img/prop_am_towel_pile_2h_01a.webp
 prop_am_towel_pile_3h_01a,photo,Vêtements et bijoux,0.494,0.366,0.17,web/img/prop_am_towel_pile_3h_01a.webp
-prop_am_towel_pile_3h_01b,photo,Vêtements et bijoux,0.491,0.368,0.169,web/img/prop_am_towel_pile_3h_01b.webp
+prop_am_towel_pile_3h_01b,photo,Vêtements et bijoux,0.485,0.358,0.169,web/img/prop_am_towel_pile_3h_01b.webp
 prop_am_towel_pile_3h_01c,photo,Vêtements et bijoux,0.495,0.372,0.17,web/img/prop_am_towel_pile_3h_01c.webp
 prop_am_towel_pile_3h_01d,photo,Vêtements et bijoux,0.478,0.368,0.174,web/img/prop_am_towel_pile_3h_01d.webp
 prop_am_towel_pile_3h_01e,photo,Vêtements et bijoux,0.486,0.358,0.169,web/img/prop_am_towel_pile_3h_01e.webp
@@ -12751,7 +12751,7 @@ prop_am_usb_drive_cal_01a,photo,Électricité et électronique,0.057,0.043,0.03,
 prop_am_usb_hacking_device_01a,photo,Électricité et électronique,0.025,0.084,0.012,web/img/prop_am_usb_hacking_device_01a.webp
 prop_am_utensils_01a,refuse,,,,,
 prop_am_utensils_01b,refuse,,,,,
-prop_am_utensils_holder_01a,photo,Maison et décoration,0.22,0.189,0.358,web/img/prop_am_utensils_holder_01a.webp
+prop_am_utensils_holder_01a,photo,Maison et décoration,0.19,0.168,0.352,web/img/prop_am_utensils_holder_01a.webp
 prop_am_utensils_iceream_01a,refuse,,,,,
 prop_am_utensils_ladle_01a,photo,Maison et décoration,0.083,0.353,0.072,web/img/prop_am_utensils_ladle_01a.webp
 prop_am_utensils_spoon_01a,photo,Maison et décoration,0.064,0.334,0.049,web/img/prop_am_utensils_spoon_01a.webp
@@ -13359,7 +13359,7 @@ prop_am_wine_row_01d,refuse,,,,,
 prop_am_wine_row_03a,refuse,,,,,
 prop_am_wine_row_03b,refuse,,,,,
 prop_am_wine_row_04a,refuse,,,,,
-prop_am_wine_sozzelo_carton_01a,photo,Nourriture et boissons,0.29,0.105,0.293,web/img/prop_am_wine_sozzelo_carton_01a.webp
+prop_am_wine_sozzelo_carton_01a,photo,Nourriture et boissons,0.288,0.104,0.293,web/img/prop_am_wine_sozzelo_carton_01a.webp
 prop_am_wine_spreadeagle_bottle_01a,photo,Nourriture et boissons,0.083,0.085,0.336,web/img/prop_am_wine_spreadeagle_bottle_01a.webp
 prop_am_wine_stock_01a,refuse,,,,,
 prop_am_wine_stock_01b,photo,Nourriture et boissons,0.383,0.289,0.353,web/img/prop_am_wine_stock_01b.webp
@@ -14243,7 +14243,7 @@ veg_pot_aspidistra_int_01,photo,Végétation,0.589,0.643,0.715,web/img/veg_pot_a
 veg_pot_avocado_sml_01,photo,Végétation,0.851,0.741,1.167,web/img/veg_pot_avocado_sml_01.webp
 veg_pot_bamboo_int_01,photo,Végétation,1.66,1.738,3.049,web/img/veg_pot_bamboo_int_01.webp
 veg_pot_bamboo_int_01_nowind,photo,Végétation,1.66,1.738,3.049,web/img/veg_pot_bamboo_int_01_nowind.webp
-veg_pot_bamboo_int_02,photo,Végétation,0.126,0.222,0.584,web/img/veg_pot_bamboo_int_02.webp
+veg_pot_bamboo_int_02,photo,Végétation,0.127,0.222,0.584,web/img/veg_pot_bamboo_int_02.webp
 veg_pot_bamboo_int_lrg_01,photo,Végétation,2.752,2.593,4.656,web/img/veg_pot_bamboo_int_lrg_01.webp
 veg_pot_banana_int_01,photo,Végétation,1.295,1.479,1.669,web/img/veg_pot_banana_int_01.webp
 veg_pot_banana_int_02,photo,Végétation,0.982,0.963,1.23,web/img/veg_pot_banana_int_02.webp

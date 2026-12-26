@@ -49,6 +49,8 @@ for f in sorted(src.glob('etat-*.json')):
     data = json.loads(f.read_text(encoding='utf-8'))
     if isinstance(data, dict): results.update(data)
 empty = set(json.loads((tri / 'tri.json').read_text(encoding='utf-8'))['vide'])
+KEEP = {'prop_am_napkin_paper_01a'}   # blanche sur un nuage blanc : on garde la photo déjà sur le site
+empty -= KEEP
 empty |= {'veg_grass_graze_01', 'veg_grass_graze_dry_01'}   # vus à l'œil : que du ciel
 names = sorted(n for n, r in results.items() if r.get('state') == 'ok' and n not in empty and (src / f'{n}.webp').exists())
 
@@ -57,7 +59,7 @@ def size(r):   # real : taille vue / taille annoncée par le jeu, mesurée par /
 
 def photo(n):
     a, b = src / f'{n}.webp', web / 'img' / f'{n}.webp'
-    if b.exists() and b.stat().st_mtime >= a.stat().st_mtime: return None
+    if b.exists() and (n in KEEP or b.stat().st_mtime >= a.stat().st_mtime): return None
     try:
         with Image.open(a) as im: im.convert('RGB').save(b, 'WEBP', quality=82, method=6)
     except OSError as e:

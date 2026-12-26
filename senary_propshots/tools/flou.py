@@ -15,6 +15,8 @@ from scipy import ndimage as nd
 EMPTY = 0.06     # contraste du bord le plus marqué : en dessous, il n'y a sans doute que du ciel…
 SKY = 0.0063     # … sauf si un bord a une couleur qui n'est ni celle du ciel ni celle des nuages
 BLUR, SOFT = 2.8, 3.3   # netteté : flou en dessous du premier, moyen entre les deux
+# À refaire : les photos de près d'avant la coupure de « Depth of field ». Les autres, même mal notées, sont juste lisses.
+FOCUS, CLOSE = 1798297500, 1.3
 KINDS = ('net', 'moyen', 'flou', 'vide')
 
 def measure(path):
@@ -41,6 +43,7 @@ def main(src, out):
     cache = out / 'mesures.json'
     old = json.loads(cache.read_text()) if cache.exists() else {}
     files = {f.stem: f for f in sorted(src.glob('*.webp'))}
+    if not files: sys.exit(f'Aucune photo dans {src}')
     stamp = {n: f.stat().st_mtime_ns for n, f in files.items()}
     todo = [n for n in files if old.get(n, [0])[0] != stamp[n]]
     if todo:
@@ -61,13 +64,14 @@ def main(src, out):
         try: os.link(files[n], to)
         except OSError: shutil.copy2(files[n], to)
         rows.append([n, k, m[0], r.get('size'), r.get('distance')])
+    redo = sorted(n for n, k, m, _, d in rows if k != 'vide' and d and d <= CLOSE and size[n].get('at', 0) < FOCUS)
     rows.sort(key=lambda r: r[2])
     (out / 'tri.json').write_text(json.dumps({k: sorted(r[0] for r in rows if r[1] == k) for k in KINDS}, indent=1))
     if (src.parent / 'fxmanifest.lua').exists():
-        (src.parent / 'refaire.txt').write_text('\n'.join([f'# {int(time.time())}'] + sorted(r[0] for r in rows if r[1] == 'flou')) + '\n', encoding='utf-8', newline='\n')
+        (src.parent / 'refaire.txt').write_text('\n'.join([f'# {int(time.time())}'] + redo) + '\n', encoding='utf-8', newline='\n')
     page = (pathlib.Path(__file__).parent / 'flou.html').read_text(encoding='utf-8')
     (out / 'index.html').write_text(page.replace('/*ROWS*/[]', json.dumps(rows)), encoding='utf-8')
-    print(f'{len(todo)} mesurées. ' + ', '.join(f'{k} : {sum(r[1] == k for r in rows)}' for k in KINDS))
+    print(f'{len(todo)} mesurées. ' + ', '.join(f'{k} : {sum(r[1] == k for r in rows)}' for k in KINDS) + f'. À refaire : {len(redo)}')
 
 if __name__ == '__main__':
     src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
