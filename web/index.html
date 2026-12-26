@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Props GTA 6 en photo · Senary</title>
+<meta name="description" content="Les props de GTA 6 pris en photo un par un, avec leur nom, leur taille et le code pour les poser sur un serveur ZexM.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A090D">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/fonts/barlow-900i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/props.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="/style.css?v=1">
+<script type="module" src="/app.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#grid">Aller aux props</a>
+<header class="top">
+  <a class="brand" href="/"><img src="/favicon.png" alt="" width="32" height="32"><span>SENARY <i>PROPS</i></span></a>
+  <label class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+    <input id="q" type="search" placeholder="Chercher : chaise, palmier, prop_am_table…" aria-label="Chercher un prop" autocomplete="off" spellcheck="false">
+    <kbd>/</kbd>
+  </label>
+  <a class="home" href="https://senary.eu/">senary.eu</a>
+</header>
+
+<div class="layout">
+  <nav class="cats" id="cats" aria-label="Catégories"></nav>
+  <main>
+    <div class="tools">
+      <h1 id="title">Tous les props</h1>
+      <p id="count" role="status"></p>
+      <label>Taille
+        <select id="size">
+          <option value="">Toutes</option>
+          <option value="0">Dans la main (moins de 30 cm)</option>
+          <option value="1">Portable (30 cm à 1 m)</option>
+          <option value="2">Comme un meuble (1 à 3 m)</option>
+          <option value="3">Grand (3 à 10 m)</option>
+          <option value="4">Très grand (plus de 10 m)</option>
+        </select>
+      </label>
+      <label>Trier
+        <select id="sort">
+          <option value="name">Par nom</option>
+          <option value="big">Du plus grand</option>
+          <option value="small">Du plus petit</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid" id="grid" tabindex="-1"></div>
+    <div class="empty" id="empty" hidden><b>Aucun prop trouvé.</b><p>Essaie un mot plus court, ou le mot anglais : les noms du jeu sont en anglais.</p><button class="btn" id="reset">Tout afficher</button></div>
+    <div id="more"></div>
+    <footer>Photos prises en jeu. Non affilié à Rockstar Games, Take-Two ni ZexM. GTA est une marque de Take-Two Interactive.</footer>
+  </main>
+</div>
+
+<dialog id="detail" aria-labelledby="d-name">
+  <div class="d-photo"><img id="d-img" alt="" width="384" height="384"></div>
+  <div class="d-info">
+    <button class="icon close" id="close" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <p id="d-cat"></p>
+    <h2 id="d-name"></h2>
+    <div class="row">
+      <button class="btn or" id="copy">Copier le nom</button>
+      <button class="btn" id="fav" aria-pressed="false"></button>
+    </div>
+    <div class="scale"><svg id="d-scale" role="img"></svg><p id="d-size"></p></div>
+    <div class="code">
+      <div class="tabs" role="group" aria-label="Côté du script"><button id="t-client" aria-pressed="true">Client</button><button id="t-server" aria-pressed="false">Serveur</button><button id="copy-code">Copier le code</button></div>
+      <pre><code id="d-code"></code></pre>
+    </div>
+    <div id="family"><h3>Même famille</h3><div class="mini" id="d-family"></div></div>
+  </div>
+  <button class="icon prev" id="prev" aria-label="Prop précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button class="icon next" id="next" aria-label="Prop suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  <div class="toast" id="toast" role="status" hidden></div>
+</dialog>
+</body>
+</html>

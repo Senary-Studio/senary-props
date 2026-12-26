@@ -1,0 +1,9 @@
+photos/*.webp
+photos/results.*
+photos/*.json
+essai-1/
+galerie/
+tri/
+essai-reglages/*
+!essai-reglages/.gitkeep
+essai-reglages-avec-flou/

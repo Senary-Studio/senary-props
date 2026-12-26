@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Studio photo</title>
+<style>
+  body { margin: 0; background: transparent; color: #F4EFF1; font: 14px/1.35 "Segoe UI", sans-serif; }
+  /* Jamais dans la photo : elle ne prend que le carré au centre de l'écran, la carte reste dans la bande de gauche. */
+  #card { position: fixed; top: 24px; left: 24px; width: min(330px, calc((100vw - 100vh) / 2 - 48px)); box-sizing: border-box;
+    background: rgba(10, 9, 13, .92); border-radius: 12px; overflow: hidden; }
+  #card[hidden], #photo[hidden] { display: none; }
+  #now { display: flex; gap: 12px; align-items: center; padding: 12px; min-height: 64px; }
+  #photo { width: 64px; height: 64px; border-radius: 8px; flex: none; }
+  #text { min-width: 0; }
+  #state { font-weight: 700; font-size: 16px; color: #B9AEB3; }
+  .seen #state { color: #FF9A4D; }
+  .ok #state { color: #5BD68A; }
+  .empty #state { color: #FF6B6B; }
+  #name { overflow-wrap: anywhere; color: #D9D0D4; font-size: 13px; }
+  #count { padding: 8px 12px; background: rgba(255, 255, 255, .06); color: #B9AEB3; font-size: 13px; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="card" hidden>
+  <div id="now">
+    <img id="photo" alt="" hidden>
+    <div id="text"><div id="state"></div><div id="name"></div></div>
+  </div>
+  <div id="count"></div>
+</div>
+<script src="mesure.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const LABEL = { wait: 'Recherche d’objets…', seen: 'Objet détecté', ok: 'Photo prise', empty: 'Objet invisible, pas de photo' };
+  const pixels = async (url) => {
+    const im = new Image(); im.src = url; await im.decode();
+    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
+    return g.getImageData(0, 0, c.width, c.height);
+  };
+  async function measure({ id, photo, sky }) {
+    const r = { id };
+    try {
+      const [a, b] = await Promise.all([pixels(photo), pixels(sky)]);
+      if (a.width !== b.width || a.height !== b.height) throw new Error('tailles différentes');
+      r.box = measureBox(a.data, b.data, a.width, a.height) || false;
+    } catch (e) { r.error = String(e); }
+    fetch(`https://${GetParentResourceName()}/measured`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(r) });
+  }
+  addEventListener('message', ({ data }) => {
+    if (data.action === 'measure') return void measure(data);
+    if (data.action === 'end') { $('card').hidden = true; return; }
+    if (data.action !== 'shot') return;
+    $('card').hidden = false;
+    if (data.state) {   // un refus ne change que le compteur : la dernière photo reste affichée
+      $('now').className = data.state;
+      $('state').textContent = LABEL[data.state];
+      $('name').textContent = data.model || '';
+      $('photo').hidden = !data.image;
+      if (data.image) $('photo').src = data.image;
+    }
+    $('count').textContent = `${data.n} / ${data.total} · ${data.taken} photos · ${data.refused} refusés par le jeu`;
+  });
+</script>
+</body>
+</html>

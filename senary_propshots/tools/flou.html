@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Tri des photos de props</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#0A090D;color:#F5F3F4;font:15px/1.4 Inter,system-ui,sans-serif;padding:24px}
+h1{font-size:24px;margin-bottom:14px}
+nav{position:sticky;top:0;background:#0A090D;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 14px;z-index:1}
+button,input{font:inherit;color:inherit;background:#141117;border:1px solid #3a2f36;border-radius:8px;padding:8px 14px}button{cursor:pointer}
+button[aria-pressed=true]{background:#F5F3F4;color:#0A090D}input{flex:1;min-width:200px}:focus-visible{outline:2px solid #8ab4ff;outline-offset:2px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+article{background:#141117;border:1px solid #2a2026;border-radius:12px;overflow:hidden}
+img{display:block;width:100%;aspect-ratio:1;background:#1b161d}div.t{padding:10px 12px}b{display:block;font-size:13px;overflow-wrap:anywhere}small{color:#B9AEA6;font-size:12px}
+#more{display:block;margin:20px auto}#more[hidden]{display:none}
+</style></head><body><h1>Tri des photos de props</h1>
+<nav id="nav"><input id="q" type="search" placeholder="Chercher un nom" aria-label="Chercher un nom"></nav><main id="list"></main><button id="more">Afficher la suite</button>
+<script>
+const ROWS = /*ROWS*/[], NAMES = { flou: 'Floues', moyen: 'Moyennes', net: 'Nettes', vide: 'Vides' };
+const $ = (s) => document.querySelector(s), n = (v) => v.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+let kind = 'flou', shown = 0, rows = [];
+const el = (t, p) => Object.assign(document.createElement(t), p);
+for (const k in NAMES) {
+  const b = el('button', { textContent: `${NAMES[k]} (${n(ROWS.filter((r) => r[1] === k).length)})`, onclick: () => { kind = k; draw(); } });
+  b.dataset.k = k; $('#q').before(b);
+}
+function more() {
+  for (const [name, k, score, size] of rows.slice(shown, shown + 200)) {
+    const a = el('article'), t = el('div', { className: 't' });
+    t.append(el('b', { textContent: name }), el('small', { textContent: `netteté ${n(score)}` + (size ? ` · ${size.map(n).join(' × ')} m` : '') }));
+    a.append(el('img', { src: `${k}/${name}.webp`, alt: name, loading: 'lazy' }), t); $('#list').append(a);
+  }
+  shown += 200; $('#more').hidden = shown >= rows.length;
+}
+function draw() {
+  const q = $('#q').value.trim().toLowerCase();
+  document.querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === kind));
+  rows = ROWS.filter((r) => r[1] === kind && r[0].includes(q)); shown = 0; $('#list').textContent = ''; more();
+}
+$('#more').onclick = more; $('#q').oninput = draw; draw();
+</script></body></html>

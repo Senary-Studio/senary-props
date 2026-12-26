@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouvelle recherche de props</title>
+<link rel="icon" href="../web/favicon.png">
+<style>
+  @font-face { font-family: Inter; src: url(../web/fonts/inter-400.woff2); font-weight: 400; }
+  @font-face { font-family: Inter; src: url(../web/fonts/inter-600.woff2); font-weight: 600; }
+  @font-face { font-family: Barlow; src: url(../web/fonts/barlow-900i.woff2); font-weight: 900; font-style: italic; }
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0A090D; color: #F4EFF1; font: 15px/1.45 Inter, "Segoe UI", sans-serif; }
+  main { max-width: 1400px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font: italic 900 38px/1.1 Barlow, Inter, sans-serif; margin: 0 0 6px; }
+  p { color: #B9AEB3; margin: 0 0 24px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  button { font: 600 14px Inter, sans-serif; color: #F4EFF1; background: #1B181F; border: 0; border-radius: 10px; padding: 11px 16px; cursor: pointer; }
+  button:hover { background: #28232D; }
+  .bar [aria-pressed=true] { background: #FF7A1A; color: #160A02; }
+  :focus-visible { outline: 2px solid #FF9A4D; outline-offset: 2px; }
+  input { flex: 1; min-width: 200px; font: 15px Inter, sans-serif; color: inherit; background: #16131A; border: 1px solid #322C37; border-radius: 10px; padding: 10px 14px; }
+  #list.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  #list.photos button { display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left; }
+  #list img { display: block; width: 100%; aspect-ratio: 1; }
+  #list span { display: block; padding: 10px 12px 0; overflow-wrap: anywhere; }
+  #list small { display: block; padding: 2px 12px 12px; color: #B9AEB3; font-weight: 400; }
+  #list.names { columns: 280px; column-gap: 20px; }
+  #list.names button { display: block; width: 100%; text-align: left; background: none; font: 13px Consolas, monospace; padding: 5px 8px; border-radius: 6px; overflow-wrap: anywhere; break-inside: avoid; }
+  #list.names button:hover { background: #1B181F; }
+  #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #F4EFF1; color: #160A02; font-weight: 600; padding: 10px 16px; border-radius: 10px; }
+  #toast[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Nouvelle recherche de props</h1>
+  <p>Lancée le {{DATE}}. Un clic copie le nom.</p>
+  <div class="bar"><button data-tab="found"></button><button data-tab="refused"></button><button data-tab="blank"></button>
+    <input id="q" type="search" placeholder="Chercher un nom" aria-label="Chercher un nom"></div>
+  <div id="list"></div>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+  const DATA = /*DATA*/null;
+  const LABEL = { found: 'Trouvés', refused: 'Refusés par le jeu', blank: 'Rien de visible' };
+  const list = document.getElementById('list'), q = document.getElementById('q'), toast = document.getElementById('toast');
+  let tab = 'found', timer;
+  const metres = (v) => v < 1 ? Math.round(v * 100) + ' cm' : v.toFixed(2).replace('.', ',') + ' m';
+  function draw() {
+    const words = q.value.toLowerCase().split(/[\s_]+/).filter(Boolean);
+    const match = (n) => words.every((w) => n.includes(w));
+    for (const b of document.querySelectorAll('[data-tab]')) {
+      const k = b.dataset.tab;
+      b.textContent = `${LABEL[k]} (${DATA[k].filter((x) => match(k === 'found' ? x[0] : x)).length})`;
+      b.setAttribute('aria-pressed', k === tab);
+    }
+    list.className = tab === 'found' ? 'photos' : 'names';
+    const rows = DATA[tab].filter((x) => match(tab === 'found' ? x[0] : x));
+    list.innerHTML = rows.map((x) => tab === 'found'
+      ? `<button data-name="${x[0]}"><img src="img/${x[0]}.webp" alt="" loading="lazy"><span>${x[0]}</span><small>${metres(Math.max(...x[1]))}</small></button>`
+      : `<button data-name="${x}">${x}</button>`).join('') || 'Aucun nom ne correspond.';
+  }
+  document.querySelector('.bar').onclick = (e) => { if (e.target.dataset.tab) { tab = e.target.dataset.tab; draw(); } };
+  q.oninput = draw;
+  list.onclick = async (e) => {
+    const b = e.target.closest('[data-name]'); if (!b) return;
+    let ok = true;
+    try { await navigator.clipboard.writeText(b.dataset.name); } catch { ok = false; }
+    toast.textContent = ok ? 'Nom copié' : 'Copie impossible : ' + b.dataset.name; toast.hidden = false;
+    clearTimeout(timer); timer = setTimeout(() => { toast.hidden = true; }, 1600);
+  };
+  draw();
+</script>
+</body>
+</html>

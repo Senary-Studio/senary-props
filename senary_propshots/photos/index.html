@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Essai photo des props</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#0A090D;color:#F5F3F4;font:15px/1.4 Inter,system-ui,sans-serif;padding:24px}
+h1{font-size:24px}p{color:#B9AEA6;margin:4px 0 20px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+article{background:#141117;border:1px solid #2a2026;border-radius:12px;overflow:hidden}
+img,.none{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#1b161d}.none{display:grid;place-items:center;color:#7d726c}
+div.t{padding:10px 12px}b{display:block;font-size:13px;overflow-wrap:anywhere}small{color:#B9AEA6;font-size:12px}.bad{color:#ff8a80}
+</style></head><body><h1>Essai photo des props</h1><p id="sum"></p><main id="list"></main>
+<script src="results.js"></script>
+<script>
+const all = Object.entries(window.PHOTOS || {}), n = (v, d = 1) => (+v || 0).toLocaleString('fr-FR', { maximumFractionDigits: d });
+const ok = all.filter(([, r]) => r.state === 'ok'), shot = all.filter(([, r]) => r.ms);
+document.querySelector('#sum').textContent = all.length ? `${ok.length} réussies sur ${all.length} · ${n(shot.reduce((s, [, r]) => s + r.ms, 0) / (shot.length || 1) / 1000)} s par photo · ${all.filter(([, r]) => r.state === 'absent').length} inconnus du jeu` : 'Pas encore de photo : tape /photoprops en jeu, puis recharge cette page.';
+const WORD = { vide: 'photo vide ?', absent: 'ne charge pas', essai: 'interrompu' };
+for (const [name, r] of all.filter(([, r]) => r.state !== 'absent').slice(0, 600)) {   // la page de contrôle s'arrête à 600
+  const a = document.createElement('article'), t = document.createElement('div'), b = document.createElement('b'), s = document.createElement('small');
+  if (r.ms) { const i = new Image(); i.src = name + '.webp?' + r.ms; i.alt = name; a.append(i); } else { const d = document.createElement('div'); d.className = 'none'; d.textContent = 'sans image'; a.append(d); }
+  t.className = 't'; b.textContent = name;
+  if (r.state !== 'ok') s.className = 'bad';
+  s.textContent = [WORD[r.state], r.size && r.size.map((v) => n(v, 2)).join(' × ') + ' m', r.ms && n(r.ms / 1000) + ' s', r.ms && !r.settled && 'bougeait encore'].filter(Boolean).join(' · ');
+  t.append(b, s); a.append(t); document.querySelector('#list').append(a);
+}
+</script></body></html>
